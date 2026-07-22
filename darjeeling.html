@@ -3,82 +3,348 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explore Darjeeling | Himalayan Trails</title>
+    <title>Darjeeling Field Guide | Himalayan Field Guide</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { line-height: 1.6; color: #2d3748; background-color: #f7fafc; }
-        
+        :root {
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --dark: #0f172a;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --accent: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation Header */
         header {
-            background-color: #0f172a; color: white; padding: 1rem 5%; display: flex;
-            justify-content: space-between; align-items: center;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
-        header .logo { font-size: 1.5rem; font-weight: bold; color: #38bdf8; text-decoration: none; }
-        header nav a { color: white; text-decoration: none; font-weight: 500; }
-        header nav a:hover { color: #38bdf8; }
 
-        .hero-darjeeling {
-            background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.6)), 
-                        url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
-            height: 50vh; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center;
+        header .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #38bdf8;
+            text-decoration: none;
         }
-        .hero-darjeeling h1 { font-size: 3rem; margin-bottom: 10px; }
 
-        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
-        h2 { color: #0f172a; margin-bottom: 15px; font-size: 1.8rem; }
-        p { margin-bottom: 20px; color: #475569; font-size: 1.1rem; }
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
 
-        .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 30px 0; }
-        .highlight-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-        .highlight-card h3 { color: #0284c7; margin-bottom: 10px; }
+        nav a:hover {
+            color: #38bdf8;
+        }
 
+        /* Hero Banner */
+        .hero {
+            position: relative;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.6) 0%, rgba(15, 23, 42, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        .badge {
+            background: rgba(56, 189, 248, 0.2);
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            color: #38bdf8;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #cbd5e1;
+            max-width: 600px;
+        }
+
+        /* Container & Grid */
+        .container {
+            max-width: 1100px;
+            margin: -40px auto 60px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Quick Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-card .icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .stat-card h4 {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-card p {
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 4px;
+        }
+
+        /* Content Sections */
+        .section-box {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 30px;
+        }
+
+        .section-box h2 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-box p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+
+        /* Highlights Cards Grid */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .highlight-item {
+            background: #f8fafc;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s;
+        }
+
+        .highlight-item:hover {
+            transform: translateY(-4px);
+        }
+
+        .highlight-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .highlight-content {
+            padding: 20px;
+        }
+
+        .highlight-content h3 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .highlight-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        /* CTA Button */
         .btn {
-            display: inline-block; background-color: #0284c7; color: white; padding: 12px 24px;
-            text-decoration: none; border-radius: 5px; font-weight: bold; transition: background 0.3s;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s;
         }
-        .btn:hover { background-color: #0369a1; }
 
-        footer { background-color: #0f172a; color: #94a3b8; text-align: center; padding: 20px; margin-top: 50px; }
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .section-box { padding: 25px; }
+        }
     </style>
 </head>
 <body>
 
+    <!-- Navigation Bar -->
     <header>
-        <a href="index.html" class="logo">🏔️ Himalayan Trails</a>
-        <nav><a href="index.html">← Back to Home</a></nav>
+        <a href="index.html" class="brand">🏔️ Himalayan Field Guide</a>
+        <nav>
+            <a href="index.html">← Back to Overview</a>
+        </nav>
     </header>
 
-    <section class="hero-darjeeling">
-        <h1>Welcome to Darjeeling</h1>
-        <p>The Queen of the Hills</p>
+    <!-- Field Guide Hero Section -->
+    <section class="hero">
+        <span class="badge">West Bengal, India</span>
+        <h1>Darjeeling Circuit</h1>
+        <p>The Queen of the Hills • Heritage Tea Estates & Himalayan Views</p>
     </section>
 
+    <!-- Main Container -->
     <div class="container">
-        <h2>About Darjeeling</h2>
-        <p>Nestled in the Eastern Himalayas, Darjeeling is world-famous for its majestic views of Mount Kanchenjunga, lush green tea gardens, rich colonial heritage, and the famous UNESCO World Heritage Toy Train.</p>
 
-        <h2>Top Attractions in Darjeeling</h2>
-        <div class="highlights">
-            <div class="highlight-card">
-                <h3>🌅 Tiger Hill Sunrise</h3>
-                <p>Catch breathtaking views of the sun rising over the snow-capped Kanchenjunga peak early in the morning.</p>
+        <!-- Stat Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon">⛰️</div>
+                <h4>Elevation</h4>
+                <p>2,042 m (6,700 ft)</p>
             </div>
-            <div class="highlight-card">
-                <h3>🚂 Darjeeling Himalayan Railway</h3>
-                <p>Experience a nostalgic ride on the century-old steam engine toy train through mountain bends and loops.</p>
+            <div class="stat-card">
+                <div class="icon">🌤️</div>
+                <h4>Best Season</h4>
+                <p>Mar–May & Oct–Dec</p>
             </div>
-            <div class="highlight-card">
-                <h3>🍃 Happy Valley Tea Estate</h3>
-                <p>Walk through serene tea plantations and sample original Darjeeling tea fresh from local estates.</p>
+            <div class="stat-card">
+                <div class="icon">🌡️</div>
+                <h4>Avg Temp</h4>
+                <p>10°C – 19°C</p>
+            </div>
+            <div class="stat-card">
+                <div class="icon">⏱️</div>
+                <h4>Ideal Duration</h4>
+                <p>3–4 Days</p>
             </div>
         </div>
 
-        <div style="text-align: center; margin-top: 40px;">
-            <a href="index.html#contact" class="btn">Book Darjeeling Tour</a>
+        <!-- Overview Section -->
+        <div class="section-box">
+            <h2>Overview</h2>
+            <p>Perched high in the Eastern Himalayas, Darjeeling is globally celebrated for its lush tea gardens, colonial British architecture, and panoramic views of Mount Kanchenjunga (8,586 m). Serving as the cultural and transit heart of North Bengal, it connects travelers to tea tasting, high-altitude trekking, and heritage steam train rides.</p>
         </div>
+
+        <!-- Key Attractions Section -->
+        <div class="section-box">
+            <h2>Field Highlights & Key Sights</h2>
+            <p>Essential stops to include in your Darjeeling travel itinerary:</p>
+
+            <div class="highlights-grid">
+                
+                <div class="highlight-item">
+                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80" alt="Tiger Hill">
+                    <div class="highlight-content">
+                        <h3>🌅 Tiger Hill Sunrise</h3>
+                        <p>Famous for early morning views of the sun hitting the peak of Kanchenjunga in golden orange hues.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-item">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Toy Train">
+                    <div class="highlight-content">
+                        <h3>🚂 DHR Toy Train</h3>
+                        <p>A UNESCO World Heritage narrow-gauge steam train operating between Siliguri, Kurseong, and Darjeeling.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-item">
+                    <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=600&q=80" alt="Tea Gardens">
+                    <div class="highlight-content">
+                        <h3>🍃 Happy Valley Tea Estate</h3>
+                        <p>Walk through centuries-old tea slopes and taste world-famous organic Darjeeling black tea.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Inquire CTA -->
+        <div class="section-box" style="text-align: center;">
+            <h2>Plan Your Darjeeling Trip</h2>
+            <p>Need customized itinerary planning or homestay booking details?</p>
+            <a href="index.html#contact" class="btn">Send Inquiry Form</a>
+        </div>
+
     </div>
 
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Himalayan Trails Tourism.</p>
+        <p>&copy; 2026 Himalayan Field Guide. Hosted on GitHub Pages.</p>
     </footer>
 
 </body>
