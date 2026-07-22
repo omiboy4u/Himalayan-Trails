@@ -3,30 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Himalayan Trails | North Bengal & Sikkim Tourism</title>
+    <title>Himalayan Field Guide | Explore North Bengal & Sikkim</title>
     <style>
-        /* Reset & Base Styles */
+        /* Base Reset & Variables */
+        :root {
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --dark: #0f172a;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --accent: #f59e0b;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
         }
 
         body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
             line-height: 1.6;
-            color: #2d3748;
-            background-color: #f7fafc;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
         }
 
         /* Navigation Bar */
         header {
-            background-color: #0f172a;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(8px);
             color: white;
             padding: 1rem 5%;
             position: sticky;
@@ -35,191 +42,269 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        header .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
+        header .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            font-weight: 700;
             color: #38bdf8;
+            text-decoration: none;
         }
 
         nav ul {
             display: flex;
             list-style: none;
-            gap: 20px;
+            gap: 25px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
         }
 
         nav a:hover {
             color: #38bdf8;
-            transition: 0.3s;
         }
 
-        /* Hero Section */
+        /* Field Guide Hero Section */
         .hero {
-            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), 
-                        url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
-            height: 70vh;
+            position: relative;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            min-height: 75vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
             color: white;
-            padding: 0 20px;
+            padding: 40px 20px;
+        }
+
+        .badge {
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #38bdf8;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
         }
 
         .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 10px;
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
         }
 
         .hero p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin-bottom: 20px;
-            color: #e2e8f0;
+            font-size: 1.25rem;
+            max-width: 650px;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        /* Search / Filter Bar */
+        .search-bar {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 50px;
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            padding: 10px 20px;
+            flex: 1;
+            font-size: 1rem;
+            border-radius: 30px;
         }
 
         .btn {
-            background-color: #0284c7;
+            background-color: var(--primary);
             color: white;
             padding: 12px 28px;
             border: none;
-            border-radius: 5px;
+            border-radius: 30px;
             font-size: 1rem;
             cursor: pointer;
-            font-weight: bold;
-            transition: background 0.3s;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.1s;
+            text-decoration: none;
+            display: inline-block;
         }
 
         .btn:hover {
-            background-color: #0369a1;
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
         }
 
-        /* Container Section */
+        /* Container Layout */
         .container {
             max-width: 1200px;
-            margin: 50px auto;
+            margin: 60px auto;
             padding: 0 20px;
         }
 
-        .section-title {
+        .section-header {
             text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
             font-size: 2.2rem;
-            margin-bottom: 40px;
-            color: #0f172a;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
         }
 
         /* Destination Cards Grid */
-        .cards-grid {
+        .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 30px;
         }
 
         .card {
-            background: white;
-            border-radius: 10px;
+            background: var(--card-bg);
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            transition: transform 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
         }
 
         .card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
         }
 
-        .card img {
+        .card-img-wrap {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .card-img-wrap img {
             width: 100%;
-            height: 200px;
+            height: 100%;
             object-fit: cover;
+            transition: transform 0.5s ease;
         }
 
-        .card-content {
-            padding: 20px;
+        .card:hover .card-img-wrap img {
+            transform: scale(1.05);
         }
 
-        .card-content h3 {
-            margin-bottom: 10px;
-            color: #0f172a;
-        }
-
-        .card-content p {
-            color: #64748b;
-            font-size: 0.95rem;
-            margin-bottom: 15px;
-        }
-
-        /* Contact & Booking Form */
-        .form-container {
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
+        .tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(15, 23, 42, 0.8);
+            color: #38bdf8;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
             font-weight: 600;
+            backdrop-filter: blur(4px);
         }
 
-        .form-group input, 
-        .form-group select, 
-        .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 5px;
-            font-size: 1rem;
+        .card-body {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
 
-        .form-group textarea {
-            resize: vertical;
-            height: 120px;
+        .card-body h3 {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 10px;
         }
 
-        /* Status Banner */
-        #formStatus {
-            display: none;
-            padding: 15px;
-            margin-top: 20px;
-            border-radius: 5px;
+        .card-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 15px;
+        }
+
+        .card-footer .elevation {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Quick Info Bar */
+        .info-banner {
+            background: #0f172a;
+            color: white;
+            border-radius: 16px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
             text-align: center;
-            font-weight: bold;
+            margin: 60px 0;
         }
 
-        .success {
-            background-color: #dcfce7;
-            color: #15803d;
+        .info-item h4 {
+            font-size: 2rem;
+            color: #38bdf8;
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            color: #94a3b8;
+            font-size: 0.9rem;
         }
 
         /* Footer */
         footer {
-            background-color: #0f172a;
+            background: var(--dark);
             color: #94a3b8;
             text-align: center;
-            padding: 20px;
-            margin-top: 60px;
+            padding: 30px 20px;
+            margin-top: 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        /* Mobile Responsiveness */
         @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                gap: 10px;
-            }
-
-            .hero h1 {
-                font-size: 2.2rem;
-            }
+            .hero h1 { font-size: 2.2rem; }
+            header { flex-direction: column; gap: 15px; }
+            .search-bar { flex-direction: column; border-radius: 15px; padding: 10px; }
+            .search-bar input { text-align: center; }
+            .btn { width: 100%; border-radius: 10px; }
         }
     </style>
 </head>
@@ -227,128 +312,128 @@
 
     <!-- Header Navigation -->
     <header>
-        <div class="logo">🏔️ Himalayan Trails</div>
+        <a href="index.html" class="brand">🏔️ Himalayan Field Guide</a>
         <nav>
             <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#destinations">Destinations</a></li>
-                <li><a href="#contact">Book / Contact</a></li>
+                <li><a href="#destinations">Field Guides</a></li>
+                <li><a href="darjeeling.html">Darjeeling</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- Hero Banner -->
-    <section class="hero" id="home">
+    <!-- Field Guide Hero Section -->
+    <section class="hero">
+        <span class="badge">Interactive Travel Guide</span>
         <h1>Explore North Bengal & Sikkim</h1>
-        <p>Discover tea gardens, snow-capped peaks, mountain culture, and gateway hubs across Siliguri, Darjeeling, and Sikkim.</p>
-        <a href="#contact" class="btn">Plan Your Trip</a>
+        <p>Curated trails, homestay directories, and field insights for Darjeeling, Gangtok, and Eastern Himalayan routes.</p>
+        
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search guides, trails, or regions..." onkeyup="filterCards()">
+            <button class="btn">Explore</button>
+        </div>
     </section>
 
-    <!-- Destinations Section -->
-    <section class="container" id="destinations">
-        <h2 class="section-title">Popular Destinations</h2>
-        <div class="cards-grid">
+    <!-- Stats Banner -->
+    <section class="container">
+        <div class="info-banner">
+            <div class="info-item">
+                <h4>2,042m</h4>
+                <p>Darjeeling Elevation</p>
+            </div>
+            <div class="info-item">
+                <h4>5+</h4>
+                <p>Regional Circuit Guides</p>
+            </div>
+            <div class="info-item">
+                <h4>8,586m</h4>
+                <p>Kanchenjunga Peak View</p>
+            </div>
+            <div class="info-item">
+                <h4>100%</h4>
+                <p>Local Recommendations</p>
+            </div>
+        </div>
+
+        <!-- Field Guide Destinations Section -->
+        <div class="section-header" id="destinations">
+            <h2>Featured Destinations</h2>
+            <p>Select a region below to open its dedicated field guide and travel itineraries.</p>
+        </div>
+
+        <div class="grid" id="destinationGrid">
             
             <!-- Darjeeling -->
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80" alt="Darjeeling Tea Garden">
-                <div class="card-content">
-                    <h3>Darjeeling</h3>
-                    <p>Famous for world-class tea gardens, the heritage Himalayan Railway (Toy Train), and views of Mount Kanchenjunga from Tiger Hill.</p>
-                    <a href="darjeeling.html" class="btn" style="padding: 8px 16px; font-size: 0.9rem;">Explore Darjeeling</a>
+            <div class="card" data-title="darjeeling tea garden hills toy train">
+                <div class="card-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=600&q=80" alt="Darjeeling">
+                    <span class="tag">West Bengal</span>
+                </div>
+                <div class="card-body">
+                    <h3>Darjeeling Circuit</h3>
+                    <p>Heritage tea estates, Tiger Hill sunrise points, colonial architecture, and the Himalayan Toy Train routes.</p>
+                    <div class="card-footer">
+                        <span class="elevation">Alt: 2,042m</span>
+                        <a href="darjeeling.html" class="btn" style="padding: 6px 18px; font-size: 0.85rem;">Explore Guide →</a>
+                    </div>
                 </div>
             </div>
 
             <!-- Sikkim -->
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=600&q=80" alt="Sikkim Mountains">
-                <div class="card-content">
-                    <h3>Gangtok & Sikkim</h3>
-                    <p>Experience pristine glacial lakes like Tsomgo, serene Buddhist monasteries, and vibrant cultural hubs in Gangtok, Pelling, and Lachung.</p>
-                    <button class="btn" style="padding: 8px 16px; font-size: 0.9rem;" onclick="selectDestination('Sikkim')">Inquire Now</button>
+            <div class="card" data-title="sikkim gangtok tsomgo lake lachung">
+                <div class="card-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=600&q=80" alt="Sikkim">
+                    <span class="tag">Sikkim State</span>
+                </div>
+                <div class="card-body">
+                    <h3>Gangtok & High Passes</h3>
+                    <p>High-altitude glacial lakes, ancient Buddhist monasteries, Nathula Pass, and North Sikkim valleys.</p>
+                    <div class="card-footer">
+                        <span class="elevation">Alt: 1,650m</span>
+                        <button class="btn" style="padding: 6px 18px; font-size: 0.85rem;" onclick="alert('Sikkim detailed page coming soon!')">Explore Guide →</button>
+                    </div>
                 </div>
             </div>
 
             <!-- Siliguri -->
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Siliguri Gateway">
-                <div class="card-content">
+            <div class="card" data-title="siliguri gateway transport river plains">
+                <div class="card-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Siliguri">
+                    <span class="tag">Transit Hub</span>
+                </div>
+                <div class="card-body">
                     <h3>Siliguri Gateway</h3>
-                    <p>The bustling central hub connecting North Bengal, Sikkim, Bhutan, and Nepal with airports, railway networks, and vibrant local markets.</p>
-                    <button class="btn" style="padding: 8px 16px; font-size: 0.9rem;" onclick="selectDestination('Siliguri')">Inquire Now</button>
+                    <p>The central foothill hub connecting Bagdogra Airport, NJP Railway Station, and mountain highways.</p>
+                    <div class="card-footer">
+                        <span class="elevation">Alt: 122m</span>
+                        <button class="btn" style="padding: 6px 18px; font-size: 0.85rem;" onclick="alert('Siliguri detailed page coming soon!')">Explore Guide →</button>
+                    </div>
                 </div>
             </div>
 
-        </div>
-    </section>
-
-    <!-- Booking / Contact Section -->
-    <section class="container" id="contact">
-        <h2 class="section-title">Send a Booking Inquiry</h2>
-        <div class="form-container">
-            <form id="tourForm">
-                <div class="form-group">
-                    <label for="name">Full Name</label>
-                    <input type="text" id="name" required placeholder="Enter your name">
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" required placeholder="Enter your email">
-                </div>
-
-                <div class="form-group">
-                    <label for="destination">Preferred Destination</label>
-                    <select id="destination">
-                        <option value="Darjeeling">Darjeeling</option>
-                        <option value="Sikkim">Sikkim & Gangtok</option>
-                        <option value="Siliguri">Siliguri Transit & Sightseeing</option>
-                        <option value="Custom Tour">Custom Multi-Destination Package</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="message">Travel Details / Special Requests</label>
-                    <textarea id="message" placeholder="Tell us your tentative travel dates, travel group size, or preferred homestays/hotels..."></textarea>
-                </div>
-
-                <button type="submit" class="btn" style="width: 100%;">Submit Booking Request</button>
-            </form>
-
-            <div id="formStatus" class="success">
-                Thank you! Your inquiry has been received. We will contact you shortly.
-            </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Himalayan Trails Tourism. Built for free with HTML, CSS & JavaScript.</p>
+        <p>&copy; 2026 Himalayan Field Guide. Hosted completely free on GitHub Pages.</p>
     </footer>
 
-    <!-- Interactive JavaScript -->
+    <!-- Interactive Search Script -->
     <script>
-        // Pre-select destination in form when card button is clicked
-        function selectDestination(destinationName) {
-            const selectElement = document.getElementById('destination');
-            selectElement.value = destinationName;
-            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        function filterCards() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('#destinationGrid .card');
+
+            cards.forEach(card => {
+                const titleData = card.getAttribute('data-title');
+                if (titleData.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
         }
-
-        // Handle form submission display
-        document.getElementById('tourForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const statusBox = document.getElementById('formStatus');
-            statusBox.style.display = 'block';
-
-            // Clear form inputs after submission
-            this.reset();
-
-            setTimeout(() => {
-                statusBox.style.display = 'none';
-            }, 5000);
-        });
     </script>
 </body>
 </html>
