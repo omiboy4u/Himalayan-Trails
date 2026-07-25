@@ -1,307 +1,221 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Himalaya Field Guide — Darjeeling, Sikkim, Kalimpong & the Eastern Hills</title>
-<meta name="description" content="A local guide to Darjeeling, Kalimpong, Sikkim, Kurseong, Mirik and Siliguri — attractions, itineraries, photography spots, and contacts for planning your Eastern Himalayan trip." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#f5f3ee; --paper-2:#e8e4dd; --ink:#0d0d0d; --ink-soft:#2d2d2d;
-    --rule:#d6d1c6; --accent:#a4441f;
-    --sans:"Figtree",system-ui,sans-serif; --display:"Outfit",system-ui,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-font-smoothing:antialiased}
-  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
-  img{max-width:100%;display:block}
-  a{color:inherit;text-decoration:none}
-  h1,h2,h3,h4{font-family:var(--display);letter-spacing:-.02em;font-weight:500}
-  .container{max-width:78rem;margin:0 auto;padding:0 1.5rem}
-  .eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
-  .display-xxl{font-family:var(--display);font-weight:500;font-size:clamp(2.75rem,7vw,6.5rem);line-height:.95;letter-spacing:-.035em}
-  .display-xl{font-family:var(--display);font-weight:500;font-size:clamp(2rem,4.5vw,3.75rem);line-height:1;letter-spacing:-.03em}
-  .rule-top{border-top:1px solid var(--rule)}
-  .rule-bottom{border-bottom:1px solid var(--rule)}
-  .link-underline{position:relative;display:inline-block}
-  .link-underline::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(1);transform-origin:right;transition:transform .4s ease}
-  .link-underline:hover::after{transform:scaleX(0)}
-  .btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--ink);color:var(--paper);padding:.65rem 1.25rem;border-radius:999px;font-size:.9rem;font-weight:500;transition:background .2s}
-  .btn:hover{background:var(--ink-soft)}
-  .btn-outline{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-  .btn-outline:hover{background:var(--ink);color:var(--paper)}
-
-  /* Header */
-  header.site{position:sticky;top:0;z-index:40;backdrop-filter:blur(8px);background:rgba(245,243,238,.85);border-bottom:1px solid var(--rule)}
-  header.site .container{display:flex;align-items:center;justify-content:space-between;padding-top:1.25rem;padding-bottom:1.25rem}
-  .logo{display:flex;align-items:baseline;gap:.5rem}
-  .logo b{font-family:var(--display);font-size:1.25rem;font-weight:500}
-  nav.main{display:none;gap:2rem}
-  nav.main a{font-size:.9rem;color:var(--ink-soft)}
-  nav.main a:hover{color:var(--ink)}
-  @media(min-width:768px){nav.main{display:flex}}
-
-  /* Hero */
-  .hero{padding:4rem 0 6rem}
-  .hero-grid{display:grid;gap:2rem;grid-template-columns:1fr}
-  @media(min-width:900px){.hero-grid{grid-template-columns:1.2fr 1fr;gap:4rem;align-items:end}}
-  .hero p.lead{margin-top:2rem;max-width:38ch;color:var(--ink-soft);font-size:1.05rem}
-  .hero-actions{margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap}
-  .hero-meta{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding-top:2rem;border-top:1px solid var(--rule)}
-  .hero-meta div p:first-child{font-family:var(--display);font-size:2rem;line-height:1}
-  .hero-meta div p:last-child{font-size:.8rem;color:var(--ink-soft);margin-top:.35rem;letter-spacing:.1em;text-transform:uppercase}
-
-  /* Sections */
-  section{padding:5rem 0}
-  .section-head{display:grid;gap:1rem;grid-template-columns:1fr;margin-bottom:3rem}
-  @media(min-width:900px){.section-head{grid-template-columns:1fr 2fr 1fr;align-items:end}}
-
-  /* Destinations list */
-  .dest{border-top:1px solid var(--rule)}
-  .dest-row{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;padding:2rem 0;border-bottom:1px solid var(--rule);align-items:center;transition:padding .3s}
-  @media(min-width:900px){.dest-row{grid-template-columns:60px 1.4fr 2fr 200px 40px}}
-  .dest-row:hover{padding-left:1rem}
-  .dest-row h3{font-size:clamp(1.75rem,3.5vw,3rem)}
-  .dest-row .tag{font-family:var(--display);font-style:italic;color:var(--ink-soft);margin-top:.25rem}
-  .dest-row p.intro{color:var(--ink-soft);font-size:.95rem;display:none}
-  @media(min-width:900px){.dest-row p.intro{display:block}}
-  .dest-row .thumb{display:none;overflow:hidden;border-radius:2px;aspect-ratio:4/3}
-  @media(min-width:900px){.dest-row .thumb{display:block}}
-  .dest-row .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-  .dest-row:hover .thumb img{transform:scale(1.08)}
-  .dest-row .arrow{display:none;text-align:right;font-size:1.5rem;transition:transform .3s}
-  @media(min-width:900px){.dest-row .arrow{display:block}}
-  .dest-row:hover .arrow{transform:translateX(6px)}
-
-  /* Experiences cards */
-  .exp-grid{display:grid;gap:1.5rem;grid-template-columns:1fr}
-  @media(min-width:700px){.exp-grid{grid-template-columns:1fr 1fr}}
-  @media(min-width:1000px){.exp-grid{grid-template-columns:repeat(3,1fr)}}
-  .exp{padding:2rem;background:#fff;border:1px solid var(--rule);border-radius:4px;transition:transform .3s,box-shadow .3s}
-  .exp:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(0,0,0,.15)}
-  .exp h4{font-size:1.5rem;margin:1rem 0 .5rem}
-  .exp p{color:var(--ink-soft);font-size:.95rem}
-  .exp .num{font-family:var(--display);font-size:2.5rem;color:var(--accent);opacity:.6}
-
-  /* Contact */
-  .contact-grid{display:grid;gap:3rem;grid-template-columns:1fr}
-  @media(min-width:900px){.contact-grid{grid-template-columns:1fr 1fr}}
-  form.contact{display:grid;gap:1rem}
-  form.contact label{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft)}
-  form.contact input,form.contact textarea{width:100%;padding:.85rem 1rem;border:1px solid var(--rule);background:#fff;font:inherit;color:var(--ink);border-radius:3px}
-  form.contact input:focus,form.contact textarea:focus{outline:2px solid var(--ink);outline-offset:-2px}
-  form.contact textarea{min-height:140px;resize:vertical}
-  .contact-info dt{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin-top:1.5rem}
-  .contact-info dd{font-family:var(--display);font-size:1.35rem;margin-top:.35rem}
-
-  /* Footer */
-  footer.site{border-top:1px solid var(--rule);margin-top:4rem}
-  footer.site .top{display:grid;gap:3rem;grid-template-columns:1fr;padding:4rem 0}
-  @media(min-width:768px){footer.site .top{grid-template-columns:2fr 1fr 1fr}}
-  footer.site h5{font-family:var(--display);font-size:1.5rem;margin-top:1rem;max-width:22rem;line-height:1.2}
-  footer.site ul{list-style:none;display:grid;gap:.5rem;margin-top:1rem}
-  footer.site ul a{color:var(--ink-soft);font-size:.9rem}
-  footer.site .bottom{border-top:1px solid var(--rule);padding:1.5rem 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.75rem;color:var(--ink-soft)}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Himalaya Field Guide — Darjeeling, Sikkim, Kalimpong &amp; the Eastern Hills</title>
+<meta name="description" content="A local guide to Darjeeling, Kalimpong, Sikkim, Kurseong, Mirik and Siliguri — attractions, itineraries, photography spots and contacts.">
+<meta property="og:title" content="Himalaya Field Guide — Darjeeling, Sikkim, Kalimpong &amp; the Eastern Hills">
+<meta property="og:description" content="A local guide to Darjeeling, Kalimpong, Sikkim, Kurseong, Mirik and Siliguri — attractions, itineraries, photography spots and contacts.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="site">
-  <div class="container">
-    <a href="#top" class="logo"><b>Himalaya</b><span class="eyebrow">Field Guide</span></a>
-    <nav class="main">
-      <a href="#destinations" class="link-underline">Destinations</a>
-      <a href="#experiences" class="link-underline">Experiences</a>
-      <a href="#about" class="link-underline">About</a>
-      <a href="#contact" class="link-underline">Contact</a>
-    </nav>
-    <a href="#contact" class="btn">Plan a trip →</a>
+<header class="site-header">
+  <div class="container row">
+    <a class="brand" href="index.html">
+      <span class="name">Himalaya</span>
+      <span class="eyebrow" style="display:none;">Field Guide</span>
+    </a>
+    <nav class="nav"><a class="active" href="index.html">Index</a><a class="" href="destinations/index.html">Destinations</a><a class="" href="experiences.html">Experiences</a><a class="" href="about.html">About</a><a class="" href="contact.html">Contact</a></nav>
+    <a class="btn btn-primary cta-plan" href="contact.html">Plan a trip →</a>
   </div>
 </header>
-
-<main id="top">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container">
-      <p class="eyebrow">Issue 01 · Eastern Himalayas</p>
-      <div class="hero-grid" style="margin-top:2rem">
-        <div>
-          <h1 class="display-xxl">A slow guide<br>to the hills<br><em style="font-weight:400">that raised us.</em></h1>
-          <p class="lead">Darjeeling, Kalimpong, Sikkim and the small towns in between — written from the road, updated by the season, and made for travellers who prefer tea over timetables.</p>
-          <div class="hero-actions">
-            <a href="#destinations" class="btn">Browse destinations</a>
-            <a href="#contact" class="btn btn-outline">Plan with us</a>
-          </div>
-        </div>
-        <div class="hero-meta">
-          <div><p>06</p><p>Towns covered</p></div>
-          <div><p>2,042<span style="font-size:1rem"> m</span></p><p>Highest point</p></div>
-          <div><p>04</p><p>Seasons a year</p></div>
-          <div><p>∞</p><p>Cups of tea</p></div>
-        </div>
+<main>
+<section class="container pt-16 pb-12">
+  <div class="grid g12 gap-10 items-end">
+    <div class="md-c7">
+      <p class="eyebrow">Issue 01 · Eastern Himalayas · 2026</p>
+      <h1 class="display-xxl mt-6 text-ink">Notes from the <em>quiet</em> side of the mountains.</h1>
+    </div>
+    <div class="md-c5 md-pl-8 md-border-l">
+      <p class="text-base leading-relaxed text-ink-soft">
+        A slow, honest field guide to Darjeeling, Kalimpong, Sikkim, Kurseong, Mirik and Siliguri —
+        written by people who live here, updated by the season, and made for travellers who prefer
+        mornings with tea over crowds with cameras.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="destinations/index.html">Browse destinations</a>
+        <a class="btn btn-outline" href="contact.html">Plan with a local →</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- DESTINATIONS -->
-  <section id="destinations" class="rule-top">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Index</p>
-        <h2 class="display-xxl">Six towns,<br>one horizon.</h2>
-        <p style="color:var(--ink-soft);font-size:.9rem">Ordered roughly as you'd travel them — plains to peaks.</p>
-      </div>
-
-      <div class="dest">
-        <!-- rows -->
-        <a class="dest-row" href="#">
-          <span class="eyebrow">01</span>
-          <div><h3>Darjeeling</h3><p class="tag">Queen of the Hills</p></div>
-          <p class="intro">A colonial hill station wrapped in tea gardens and morning mist — toy train, Tiger Hill sunrises, and the world's most delicate first-flush teas.</p>
-          <div class="thumb"><img src="https://images.unsplash.com/photo-1544634076-a90160ddf44c?w=800&q=80" alt="Darjeeling tea gardens"></div>
-          <span class="arrow">→</span>
-        </a>
-        <a class="dest-row" href="#">
-          <span class="eyebrow">02</span>
-          <div><h3>Kurseong</h3><p class="tag">Land of White Orchids</p></div>
-          <p class="intro">A slow, fragrant town of colonial schools and tea estates, wrapped daily in cloud. The toy train still whistles through the bazaar at midday.</p>
-          <div class="thumb"><img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800&q=80" alt="Kurseong town"></div>
-          <span class="arrow">→</span>
-        </a>
-        <a class="dest-row" href="#">
-          <span class="eyebrow">03</span>
-          <div><h3>Mirik</h3><p class="tag">Lake of the Burnt Place</p></div>
-          <p class="intro">A pine-fringed lake town between Darjeeling and the Nepal border — quiet, walkable, and made for slow mornings with tea and a rowboat.</p>
-          <div class="thumb"><img src="https://images.unsplash.com/photo-1587922546925-ec99f7143bb1?w=800&q=80" alt="Mirik lake"></div>
-          <span class="arrow">→</span>
-        </a>
-        <a class="dest-row" href="#">
-          <span class="eyebrow">04</span>
-          <div><h3>Kalimpong</h3><p class="tag">The Quiet Ridge</p></div>
-          <p class="intro">A gentler alternative to its famous neighbours — Buddhist monasteries, cactus nurseries, colonial mansions, and views over the Teesta valley.</p>
-          <div class="thumb"><img src="https://images.unsplash.com/photo-1580655653885-65e7c6d15fd7?w=800&q=80" alt="Kalimpong monastery"></div>
-          <span class="arrow">→</span>
-        </a>
-        <a class="dest-row" href="#">
-          <span class="eyebrow">05</span>
-          <div><h3>Sikkim</h3><p class="tag">The Sacred Frontier</p></div>
-          <p class="intro">A Himalayan kingdom of glacial lakes, high-altitude monasteries, rhododendron valleys, and the third-highest mountain on earth.</p>
-          <div class="thumb"><img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800&q=80" alt="Sikkim lake"></div>
-          <span class="arrow">→</span>
-        </a>
-        <a class="dest-row" href="#">
-          <span class="eyebrow">06</span>
-          <div><h3>Siliguri</h3><p class="tag">Gateway to the Hills</p></div>
-          <p class="intro">The bustling foothill city where every journey begins — airport, railway, wholesale markets, and the last stretch of plains before the road climbs.</p>
-          <div class="thumb"><img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&q=80" alt="Siliguri market"></div>
-          <span class="arrow">→</span>
-        </a>
-      </div>
+<section class="container">
+  <div class="rounded relative">
+    <img class="hero-img" src="assets/hero-mountains.jpg" alt="Sunrise over the Kanchenjunga range as seen from Darjeeling">
+    <div class="absolute bottom-4 left-4 right-4 flex justify-between mix-diff" style="color:rgba(245,243,238,.9);font-size:.75rem;">
+      <span class="eyebrow" style="color:var(--paper);">Plate 01</span>
+      <span>Kanchenjunga at first light · Tiger Hill, Darjeeling</span>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- EXPERIENCES -->
-  <section id="experiences" class="rule-top" style="background:var(--paper-2)">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Ways to travel</p>
-        <h2 class="display-xl">Not a checklist. A pace.</h2>
-        <p style="color:var(--ink-soft);font-size:.9rem">Pick the rhythm that suits your trip.</p>
-      </div>
-      <div class="exp-grid">
-        <div class="exp"><p class="num">01</p><h4>Tea &amp; Toy Train</h4><p>First-flush tastings at century-old estates, and the UNESCO Darjeeling Himalayan Railway between Kurseong and Ghum.</p></div>
-        <div class="exp"><p class="num">02</p><h4>Photography Walks</h4><p>Blue hour at Tiger Hill, monsoon light in Kalimpong, prayer flags on high passes — guided by locals who know the weather.</p></div>
-        <div class="exp"><p class="num">03</p><h4>Monastery Circuit</h4><p>Rumtek, Pemayangtse, Tharpa Choling — quiet mornings with monks, incense, and mountains that never stop watching.</p></div>
-        <div class="exp"><p class="num">04</p><h4>High Passes Drive</h4><p>Nathu La, Yumthang, Zuluk — the old silk-road switchbacks, done at altitude, with the right permits sorted.</p></div>
-        <div class="exp"><p class="num">05</p><h4>Slow Homestays</h4><p>Family-run stays in Takdah, Lepchajagat and Icche Gaon — home cooking, kitchen gardens, no signal, plenty of stars.</p></div>
-        <div class="exp"><p class="num">06</p><h4>Trek the Singalila</h4><p>Sandakphu &amp; Phalut — walk the ridge where Everest, Kanchenjunga, Makalu and Lhotse line up on a clear morning.</p></div>
-      </div>
+<section class="container pt-24 pb-8">
+  <div class="grid g12 gap-6 items-end mb-10">
+    <p class="eyebrow md-c2">Feature</p>
+    <h2 class="display-xl md-c7 text-ink">The Queen of the Hills, still holding court.</h2>
+    <p class="md-c3 text-sm text-ink-soft">Six destinations in this issue, each one a day's drive from the last.</p>
+  </div>
+  <a class="card-hover grid g12 gap-8 items-start" href="destinations/darjeeling.html">
+    <div class="md-c7 rounded">
+      <img class="feature-img" src="assets/darjeeling-tea.jpg" alt="Darjeeling">
     </div>
-  </section>
+    <div class="md-c5 md-pt-6">
+      <p class="eyebrow">West Bengal · 2,042 m</p>
+      <h3 class="display-xl mt-3 text-ink">Darjeeling</h3>
+      <p class="mt-3 font-display italic text-ink-soft text-xl">Queen of the Hills</p>
+      <p class="mt-6 text-base leading-relaxed text-ink-soft">A colonial hill station wrapped in tea gardens and morning mist, famous for the toy train, Tiger Hill sunrises over Kanchenjunga, and the world's most delicate first-flush teas.</p>
+      <p class="mt-8 text-sm text-ink link-underline" style="font-weight:500;">Read the field notes →</p>
+    </div>
+  </a>
+</section>
 
-  <!-- ABOUT -->
-  <section id="about" class="rule-top">
-    <div class="container" style="display:grid;gap:3rem;grid-template-columns:1fr;">
-      <div style="display:grid;gap:3rem;grid-template-columns:1fr;">
-        <div style="display:grid;gap:2rem;grid-template-columns:1fr;align-items:start;">
-          <div style="display:grid;grid-template-columns:1fr;gap:3rem">
-            <div>
-              <p class="eyebrow">About</p>
-              <h2 class="display-xl" style="margin-top:1rem">We live here.<br>That's the whole idea.</h2>
-            </div>
-            <div style="color:var(--ink-soft);max-width:60ch;font-size:1.05rem;line-height:1.7">
-              <p>Himalaya Field Guide is written from a small office above a bakery in Darjeeling. We're a team of three — a driver, a photographer, and a stubborn writer — who kept being asked the same questions by friends visiting the hills.</p>
-              <p style="margin-top:1rem">So we wrote it all down. Which viewpoint is worth the 4am wake-up. Where to eat momos after 9pm. Which permit you need for which pass. When the rhododendrons bloom, and when to just stay in and read.</p>
-              <p style="margin-top:1rem">If you want, we'll plan the whole trip. If not, keep this guide open on your phone and go.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="container pt-24">
+  <div class="rule-top pt-10 mb-10 flex items-end justify-between">
+    <p class="eyebrow">Also in this issue</p>
+    <a class="text-sm text-ink link-underline" href="destinations/index.html">View all six →</a>
+  </div>
+  <div class="grid g3 gap-8">
 
-  <!-- CONTACT -->
-  <section id="contact" class="rule-top" style="background:var(--paper-2)">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Reach us</p>
-        <h2 class="display-xl">Tell us where you're headed.</h2>
-        <p style="color:var(--ink-soft);font-size:.9rem">We reply within a day, usually with tea in hand.</p>
+    <a class="card-hover" href="destinations/kalimpong.html">
+      <div class="rounded">
+        <img class="card-img" src="assets/kalimpong-monastery.jpg" alt="Kalimpong">
       </div>
-      <div class="contact-grid">
-        <form class="contact" onsubmit="event.preventDefault();alert('Thanks — we\'ll be in touch soon.');this.reset();">
-          <div><label for="n">Name</label><input id="n" required></div>
-          <div><label for="e">Email</label><input id="e" type="email" required></div>
-          <div><label for="d">Dates &amp; destination</label><input id="d" placeholder="e.g. Darjeeling + Sikkim, Oct 12–20"></div>
-          <div><label for="m">Message</label><textarea id="m" required></textarea></div>
-          <div><button class="btn" type="submit">Send message →</button></div>
-        </form>
-        <dl class="contact-info">
-          <dt>Office</dt><dd>Chowrasta, Darjeeling 734101</dd>
-          <dt>Phone</dt><dd>+91 98000 00000</dd>
-          <dt>Email</dt><dd>hello@himalayafield.co</dd>
-          <dt>Hours</dt><dd>Mon–Sat · 9am – 6pm IST</dd>
-        </dl>
+      <div class="mt-6">
+        <p class="eyebrow">West Bengal</p>
+        <h3 class="mt-3 font-display text-2xl text-ink">Kalimpong</h3>
+        <p class="mt-3 font-display italic text-ink-soft">The Quiet Ridge</p>
       </div>
+    </a>
+
+    <a class="card-hover" href="destinations/sikkim.html">
+      <div class="rounded">
+        <img class="card-img" src="assets/sikkim-lake.jpg" alt="Sikkim">
+      </div>
+      <div class="mt-6">
+        <p class="eyebrow">Gangtok · Pelling · Lachung</p>
+        <h3 class="mt-3 font-display text-2xl text-ink">Sikkim</h3>
+        <p class="mt-3 font-display italic text-ink-soft">The Sacred Frontier</p>
+      </div>
+    </a>
+
+    <a class="card-hover" href="destinations/kurseong.html">
+      <div class="rounded">
+        <img class="card-img" src="assets/kurseong-town.jpg" alt="Kurseong">
+      </div>
+      <div class="mt-6">
+        <p class="eyebrow">West Bengal</p>
+        <h3 class="mt-3 font-display text-2xl text-ink">Kurseong</h3>
+        <p class="mt-3 font-display italic text-ink-soft">Land of White Orchids</p>
+      </div>
+    </a>
+
+    <a class="card-hover" href="destinations/mirik.html">
+      <div class="rounded">
+        <img class="card-img" src="assets/mirik-lake.jpg" alt="Mirik">
+      </div>
+      <div class="mt-6">
+        <p class="eyebrow">West Bengal</p>
+        <h3 class="mt-3 font-display text-2xl text-ink">Mirik</h3>
+        <p class="mt-3 font-display italic text-ink-soft">Lake of the Burnt Place</p>
+      </div>
+    </a>
+
+    <a class="card-hover" href="destinations/siliguri.html">
+      <div class="rounded">
+        <img class="card-img" src="assets/siliguri-market.jpg" alt="Siliguri">
+      </div>
+      <div class="mt-6">
+        <p class="eyebrow">West Bengal</p>
+        <h3 class="mt-3 font-display text-2xl text-ink">Siliguri</h3>
+        <p class="mt-3 font-display italic text-ink-soft">Gateway to the Hills</p>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<section class="container pt-28">
+  <div class="rule-top pt-10 grid g12 gap-10">
+    <div class="md-c4">
+      <p class="eyebrow">Ways to travel</p>
+      <h2 class="display-xl mt-4 text-ink">Pick your pace.</h2>
+      <p class="mt-6 text-sm text-ink-soft">Whether you're chasing first light or first-flush tea, we can help shape the days.</p>
+      <a class="mt-6 text-sm text-ink link-underline" href="experiences.html" style="display:inline-block;font-weight:500;">All experiences →</a>
     </div>
-  </section>
+    <div class="md-c8 grid g2 gap-8">
+
+      <div style="border-top:1px solid var(--rule);padding-top:1.25rem;">
+        <p class="eyebrow">01</p>
+        <h3 class="mt-3 font-display text-xl text-ink">Sightseeing</h3>
+        <p class="mt-3 text-sm text-ink-soft leading-relaxed">Curated day trips to viewpoints, monasteries and heritage sites — with a driver who knows the roads.</p>
+      </div>
+
+      <div style="border-top:1px solid var(--rule);padding-top:1.25rem;">
+        <p class="eyebrow">02</p>
+        <h3 class="mt-3 font-display text-xl text-ink">Photography</h3>
+        <p class="mt-3 text-sm text-ink-soft leading-relaxed">Sunrise slots at Tiger Hill, monastery interiors and tea gardens — timed for the light.</p>
+      </div>
+
+      <div style="border-top:1px solid var(--rule);padding-top:1.25rem;">
+        <p class="eyebrow">03</p>
+        <h3 class="mt-3 font-display text-xl text-ink">Vacation</h3>
+        <p class="mt-3 text-sm text-ink-soft leading-relaxed">3 to 10-day itineraries across the region — heritage stays, home food, no rush.</p>
+      </div>
+
+      <div style="border-top:1px solid var(--rule);padding-top:1.25rem;">
+        <p class="eyebrow">04</p>
+        <h3 class="mt-3 font-display text-xl text-ink">Local Walks</h3>
+        <p class="mt-3 text-sm text-ink-soft leading-relaxed">Guided walks with residents through markets, bazaars and hidden neighbourhoods.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="container pt-28">
+  <div class="cta grid g12 gap-8 items-end">
+    <h2 class="display-xl md-c8">Ready when you are. <em class="italic" style="opacity:.8;">Say when.</em></h2>
+    <div class="md-c4">
+      <p class="text-sm muted leading-relaxed">Tell us your dates and what you'd like to see — we'll come back within a day with a shaped itinerary and honest pricing.</p>
+      <a class="btn btn-paper mt-6" href="contact.html">Start planning →</a>
+    </div>
+  </div>
+</section>
 </main>
-
-<footer class="site">
-  <div class="container">
-    <div class="top">
-      <div>
-        <p class="eyebrow">Himalaya Field Guide</p>
-        <h5>A slow, local guide to the Eastern Himalayas — written from the road, updated by the season.</h5>
-      </div>
-      <div>
-        <p class="eyebrow">Explore</p>
-        <ul>
-          <li><a href="#destinations" class="link-underline">Destinations</a></li>
-          <li><a href="#experiences" class="link-underline">Experiences</a></li>
-          <li><a href="#about" class="link-underline">About us</a></li>
-          <li><a href="#contact" class="link-underline">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="eyebrow">Reach us</p>
-        <ul>
-          <li>Chowrasta, Darjeeling 734101</li>
-          <li>+91 98000 00000</li>
-          <li>hello@himalayafield.co</li>
-        </ul>
-      </div>
+<footer class="site-footer">
+  <div class="container grid">
+    <div style="grid-column:span 2;">
+      <p class="eyebrow">Himalaya Field Guide</p>
+      <h4>A slow, local guide to the Eastern Himalayas — written from the road, updated by the season.</h4>
     </div>
-    <div class="bottom">
-      <p>© <span id="y"></span> Himalaya Field Guide. All rights reserved.</p>
+    <div>
+      <p class="eyebrow" style="margin-bottom:1rem;">Explore</p>
+      <ul>
+        <li><a class="link-underline" href="destinations/index.html">Destinations</a></li>
+        <li><a class="link-underline" href="experiences.html">Experiences</a></li>
+        <li><a class="link-underline" href="about.html">About us</a></li>
+        <li><a class="link-underline" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow" style="margin-bottom:1rem;">Reach us</p>
+      <ul>
+        <li>Chowrasta, Darjeeling 734101</li>
+        <li>+91 98000 00000</li>
+        <li>hello@himalayafield.co</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container row">
+      <p>© 2026 Himalaya Field Guide. All rights reserved.</p>
       <p>Made in the hills · Darjeeling · Kalimpong · Sikkim</p>
     </div>
   </div>
 </footer>
-
-<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
-</body>
-</html>
+</body></html>
